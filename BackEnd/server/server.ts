@@ -1,11 +1,19 @@
-import express from "express";
+import Fastify from "fastify";
 
-const app = express();
-
-app.get("/", (req, res) => {
-  res.send("Hello World");
+const fastify = Fastify({
+  logger: true,
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on http://localhost:3000");
+// Declare a route
+fastify.get("/", function (request, reply) {
+  reply.send({ hello: "world" });
+});
+
+// Run the server!
+fastify.listen({ port: 3000 }, function (err, address) {
+  if (err) {
+    fastify.log.error(err);
+    process.exit(1);
+  }
+  fastify.log.info(`server listening on ${address}`);
 });
