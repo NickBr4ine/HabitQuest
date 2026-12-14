@@ -2,7 +2,7 @@
 
 Este exemplo Fastify mantém o contrato `GET /`, com resposta HTTP 200 e corpo `{"hello":"world"}`. O diário no navegador funciona de forma independente. Não há rotas de hábitos, banco de dados ou autenticação.
 
-Na pasta `BackEnd`, use Node.js 22.14+ da série 22 e pnpm 11.0.0.
+Na pasta `BackEnd`, use Node.js 22.14+ da série 22 e pnpm 11.29.1.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts

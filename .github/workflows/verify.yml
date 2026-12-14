@@ -19,7 +19,7 @@ jobs:
           package-manager-cache: false
       - name: Install pnpm
         run: |
-          npm install -g --prefix "$RUNNER_TEMP/pnpm" pnpm@11.0.0 --ignore-scripts
+          npm install -g --prefix "$RUNNER_TEMP/pnpm" pnpm@11.29.1 --ignore-scripts
           echo "$RUNNER_TEMP/pnpm/bin" >> "$GITHUB_PATH"
       - name: Verify FrontEnd
         working-directory: FrontEnd
