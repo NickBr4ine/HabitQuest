@@ -1,6 +1,6 @@
 # Como contribuir
 
-Use Node.js 22.14+ da série 22 e pnpm 11.0.0. Faça uma alteração por objetivo e inclua testes para cada regra alterada. Registre o comportamento esperado em [SPEC.md](SPEC.md) quando houver mudança de contrato.
+Use Node.js 22.14+ da série 22 e pnpm 11.29.1. Faça uma alteração por objetivo e inclua testes para cada regra alterada. Registre o comportamento esperado em [SPEC.md](SPEC.md) quando houver mudança de contrato.
 
 ## Verificações locais
 

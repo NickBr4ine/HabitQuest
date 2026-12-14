@@ -4,7 +4,7 @@ Um diário semanal de hábitos em português. Cadastre uma atividade, toque no n
 
 ## Comece aqui
 
-Use Node.js 22.14 ou mais recente da série 22 e pnpm 11.0.0. Na raiz do repositório, execute
+Use Node.js 22.14 ou mais recente da série 22 e pnpm 11.29.1. Na raiz do repositório, execute
 
 ```sh
 cd FrontEnd
