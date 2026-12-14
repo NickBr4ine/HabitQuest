@@ -1,19 +1,17 @@
-import Fastify from "fastify";
+import { createServer } from './app.js'
 
-const fastify = Fastify({
-  logger: true,
-});
-
-// Declare a route
-fastify.get("/", function (request, reply) {
-  reply.send({ hello: "world" });
-});
-
-// Run the server!
-fastify.listen({ port: 3000 }, function (err, address) {
-  if (err) {
-    fastify.log.error(err);
-    process.exit(1);
+const server = createServer()
+const port = process.env.PORT ?? '3000'
+if (!/^\d{1,5}$/.test(port) || Number(port) > 65535) {
+  console.error('Informe uma porta válida em PORT (0 a 65535).')
+  process.exitCode = 1
+} else {
+  try {
+    const address = await server.listen({ host: '127.0.0.1', port: Number(port) })
+    console.log('Servidor local disponível em', address)
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code
+    console.error('Falha ao abrir a porta local', port, code ?? '')
+    process.exitCode = 1
   }
-  fastify.log.info(`server listening on ${address}`);
-});
+}

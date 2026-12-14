@@ -1,0 +1,38 @@
+name: Verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install pnpm
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/pnpm" pnpm@11.0.0 --ignore-scripts
+          echo "$RUNNER_TEMP/pnpm/bin" >> "$GITHUB_PATH"
+      - name: Verify FrontEnd
+        working-directory: FrontEnd
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm lint
+          pnpm audit --audit-level=high
+          pnpm test
+          pnpm build
+      - name: Verify BackEnd
+        working-directory: BackEnd
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm audit --audit-level=high
+          pnpm test
+          pnpm build
