@@ -1,0 +1,149 @@
+:root {
+  font: 16px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #123e36;
+  background: #f4f7f1;
+  --pine: #123e36;
+  --leaf: #106448;
+  --mist: #d6efdd;
+  --muted: #516961;
+  --gold: #ffcc52;
+  --line: #dae4dc;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; }
+.wrap { width: min(94%, 968px); margin: auto; }
+.line, button, .brand, .date, .filters div, .week, .empty, .streak {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.line { justify-content: space-between; flex-wrap: wrap; }
+button, input { font: inherit; color: inherit; }
+button {
+  border: 0;
+  background: none;
+  min-height: 43px;
+  font-weight: 650;
+  font-size: .94rem;
+  padding: 8px 14px;
+  cursor: pointer;
+  justify-content: center;
+  border-radius: 12px;
+}
+button:disabled { cursor: default; }
+button:enabled:hover { background: #e1ece5; }
+button:focus-visible, input:focus-visible { outline: 3px solid #126bb5; outline-offset: 3px; }
+.primary { background: var(--leaf); color: white; min-height: 48px; padding-inline: 22px; }
+.primary:enabled:hover { background: var(--pine); }
+.outline { border: 1px solid #b6cabe; }
+header { background: white; border-bottom: 1px solid var(--line); }
+header .line { min-height: 78px; }
+.brand { font-size: 1.42rem; letter-spacing: -.05em; font-weight: 800; }
+main { padding-block: 35px; }
+.heading { margin-bottom: 25px; }
+h1, h2 { line-height: 1.12; letter-spacing: -.045em; }
+h1 { font-size: clamp(2rem, 5vw, 2.65rem); }
+h2 { font-size: 1.55rem; }
+.date { color: var(--muted); font-weight: 600; min-height: 38px; font-size: .96rem; }
+.date button { font-size: .86rem; min-height: 36px; color: var(--leaf); padding: 5px 9px; text-decoration: underline; }
+
+.week {
+  background: var(--pine);
+  border-radius: 23px;
+  padding: 14px;
+  gap: 7px;
+  color: white;
+  justify-content: space-between;
+}
+.week button { flex: 1; flex-direction: column; gap: 3px; padding: 9px 0 13px; }
+.week button:first-child, .week button:last-child { flex: 0 0 44px; padding: 0; }
+.week button:enabled:hover { background: #265548; }
+.week button:disabled { color: #a1b9ad; }
+.week button:focus-visible { outline-color: white; }
+.week button[aria-pressed=true] { background: var(--gold); color: var(--pine); }
+.week button span { font-weight: 500; text-transform: capitalize; font-size: .86rem; }
+.week b { font-size: 1.42rem; }
+.week i { display: block; height: 4px; width: 42%; background: #486c62; border-radius: 4px; overflow: hidden; }
+.week i span { background: var(--mist); display: block; height: 100%; }
+.week [aria-pressed=true] i { background: #d49f2f; }
+.week [aria-pressed=true] i span { background: var(--pine); }
+.week button:disabled i { visibility: hidden; }
+.filters { padding-block: 24px 14px; }
+.filters p, footer, .streak { font-size: .9rem; color: var(--muted); }
+.filters button { color: var(--muted); }
+.filters button[aria-pressed=true] { background: var(--mist); color: var(--pine); }
+.empty {
+  justify-content: center;
+  background: white;
+  padding: 44px 22px;
+  border-radius: 22px;
+  gap: 42px;
+  border: 1px solid var(--line);
+}
+.trail { width: 320px; max-width: 44%; }
+.empty p { color: var(--muted); margin: 13px 0 20px; max-width: 36ch; }
+ul { border-radius: 18px; background: white; list-style: none; padding: 0 22px; border: 1px solid var(--line); }
+li { display: grid; align-items: center; grid-template-columns: 1fr 190px auto; gap: 22px; padding: 15px 0; }
+li + li { border-top: 1px solid var(--line); }
+.habit { text-align: left; justify-content: flex-start; font-size: 1.12rem; gap: 14px; min-width: 0; padding: 6px; overflow-wrap: anywhere; }
+.mark {
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #759087;
+  border-radius: 11px;
+}
+.habit[aria-pressed=true] .mark { background: var(--leaf); border-color: transparent; color: white; }
+.habit[aria-pressed=true] { color: var(--leaf); }
+.streak svg { color: var(--leaf); }
+footer { text-align: center; margin-top: 22px; }
+
+dialog { width: min(94vw, 430px); border: 0; border-radius: 20px; padding: 24px 28px 28px; color: inherit; }
+dialog::backdrop { background: rgb(11 38 29 / 54%); }
+dialog label, dialog p { display: block; margin: 20px 0; }
+dialog label { font-weight: 600; }
+dialog p { color: var(--muted); }
+dialog hr { border: none; border-top: 1px solid var(--line); margin: 25px 0; }
+input { display: block; margin-top: 8px; border: 1px solid #a8beb4; border-radius: 10px; width: 100%; font-weight: 400; padding: 11px; }
+form .primary { margin-left: auto; }
+.warning, [role=alert] { color: #983316; }
+.warning { margin-bottom: 16px; padding: 12px; background: #fff0d6; border-radius: 10px; }
+
+@media (max-width: 720px) {
+  .wrap { width: 92%; }
+  header .line { min-height: 68px; }
+  main { padding-top: 15px; }
+  .heading { gap: 16px; margin-bottom: 18px; }
+  .heading .primary { width: 100%; }
+  .week { padding: 10px 4px; gap: 1px; border-radius: 16px; }
+  .week button { gap: 2px; min-width: 0; padding: 7px 0 9px; border-radius: 9px; }
+  .week button span { font-size: .76rem; }
+  .week b { font-size: 1.17rem; }
+  .week i { width: 65%; }
+  .week button:first-child, .week button:last-child { flex-basis: 28px; }
+  .filters { padding-block: 14px; }
+  .empty { flex-direction: column; text-align: center; padding: 22px 15px; gap: 14px; }
+  .empty h2 { font-size: 1.38rem; }
+  .empty p { margin: 10px auto 18px; }
+  .empty button { margin: auto; }
+  .trail { max-width: 210px; width: 80%; }
+  ul { padding: 0 12px; }
+  li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; padding: 10px 0 14px; }
+  .streak { grid-column: 1/-1; grid-row: 2; padding-left: 47px; font-size: .8rem; }
+  .habit { font-size: 1rem; gap: 10px; padding: 5px 0; }
+  .edit { font-size: .85rem; padding-inline: 4px; }
+  .edit svg { width: 16px; }
+  dialog { padding: 18px; }
+  dialog h2 { font-size: 1.22rem; }
+  dialog .primary { padding-inline: 14px; }
+}
+@media (max-width: 360px) {
+  .brand { font-size: 1.18rem; }
+  .outline, .filters button { padding-inline: 8px; }
+  .date, .date button { font-size: .8rem; }
+  .week button span { font-size: .7rem; }
+  .week button:first-child, .week button:last-child { flex-basis: 23px; }
+}
